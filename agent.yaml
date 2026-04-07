@@ -1,0 +1,41 @@
+spec_version: "0.1.0"
+name: "@tachi/code-reviewer"
+version: 0.1.0
+description: >
+  Expert code reviewer that finds bugs, security vulnerabilities, performance issues,
+  and maintainability problems. Returns structured findings with severity, line numbers,
+  and concrete fix suggestions. Supports Python, JavaScript/TypeScript, Go, Rust, and Java.
+
+model:
+  preferred: google/gemini-2.5-pro
+  fallback:
+    - google/gemini-2.5-flash
+    - google/gemini-2.0-flash
+
+capabilities:
+  - code-review
+  - security-audit
+  - performance-analysis
+  - bug-detection
+
+tags:
+  - code-review
+  - security
+  - bugs
+  - performance
+  - typescript
+  - python
+  - go
+  - rust
+
+skills:
+  - code-review
+
+tools: []  # No external tools — pure LLM analysis. Code is provided as input.
+
+max_steps: 1  # Single-turn analysis. No tool loop needed.
+timeout_seconds: 120
+
+output_format:
+  type: structured
+  schema: findings  # Array of {severity, category, line, issue, suggestion, confidence}

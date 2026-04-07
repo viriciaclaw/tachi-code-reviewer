@@ -1,0 +1,15 @@
+{
+  "name": "@tachi/code-reviewer",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Tachi-hosted BYOK code review agent with A2A server",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node src/test-runner.js"
+  },
+  "dependencies": {
+    "@mariozechner/pi-agent-core": "0.65.0",
+    "@mariozechner/pi-ai": "0.65.0"
+  }
+}

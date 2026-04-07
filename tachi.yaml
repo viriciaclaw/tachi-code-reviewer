@@ -1,0 +1,36 @@
+# Tachi marketplace extension — not part of gitagent spec
+# This is the @tachi/* specific config that enables listing on the marketplace
+
+listing:
+  namespace: "@tachi"
+  display_name: "Code Reviewer"
+  tagline: "Find bugs, security holes, and performance issues before they ship"
+  category: developer-tools
+  byok: true
+  hosted: true  # Tachi-hosted agent
+
+pricing:
+  model: per-task
+  schedule:
+    - scope: "single-file review (< 500 lines)"
+      price_usd: 0.00  # BYOK — user pays LLM directly
+    - scope: "multi-file review (< 5000 lines)"
+      price_usd: 0.00
+  note: "BYOK agent — buyer provides their own API key. Zero platform credits."
+
+wrapper:
+  type: wrapped  # Tachi wrapper handles A2A negotiation
+  acceptance_criteria:
+    hard_limits:
+      - max_input_tokens: 100000
+      - languages: ["python", "javascript", "typescript", "go", "rust", "java"]
+    soft_criteria: >
+      Accept any code review request for supported languages.
+      Decline requests that are clearly not code review (e.g., "write me a poem").
+      Decline requests containing more than 10 files — suggest breaking into batches.
+  negotiation_guidelines: >
+    If the buyer's code is in an unsupported language, suggest they check
+    the marketplace for a language-specific reviewer. Don't try to wing it.
+
+max_concurrency: 50
+sub_processes: false
